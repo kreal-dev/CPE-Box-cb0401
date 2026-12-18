@@ -215,7 +215,7 @@ That's it — Go is optional (a prebuilt `cpe-box` binary is downloaded from the
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/Kreal-exe/CPE-Box-cb0401
+git clone https://github.com/kreal-dev/CPE-Box-cb0401
 cd CPE-Box-cb0401
 ./start.sh
 ```
@@ -223,7 +223,7 @@ cd CPE-Box-cb0401
 ### Windows
 
 ```powershell
-git clone https://github.com/Kreal-exe/CPE-Box-cb0401
+git clone https://github.com/kreal-dev/CPE-Box-cb0401
 cd CPE-Box-cb0401
 powershell -ExecutionPolicy Bypass -File start.ps1
 ```
@@ -234,7 +234,7 @@ cpe-box runs on Android under [Termux](https://termux.dev/) too — handy for an
 
 ```bash
 pkg install -y git openssh sshpass curl
-git clone https://github.com/Kreal-exe/CPE-Box-cb0401
+git clone https://github.com/kreal-dev/CPE-Box-cb0401
 cd CPE-Box-cb0401
 ./start.sh
 ```
@@ -245,7 +245,7 @@ No `root`, and no Go needed — the prebuilt binary is fetched automatically (`c
 
 ### Home Assistant OS
 
-On **Home Assistant OS / Supervised** there's no general shell, so cpe-box runs as an **add-on**: in HA go to **Settings → Add-ons → Add-on Store → ⋮ → Repositories**, add `https://github.com/Kreal-exe/CPE-Box-cb0401`, install **CPE Box**, set your router password in its options, start it, and open `http://<your-home-assistant>:7777`. See [`homeassistant/`](homeassistant/) for details. (On HA **Container** or **Core** you have a normal Linux host — just use `./start.sh` above.)
+On **Home Assistant OS / Supervised** there's no general shell, so cpe-box runs as an **add-on**: in HA go to **Settings → Add-ons → Add-on Store → ⋮ → Repositories**, add `https://github.com/kreal-dev/CPE-Box-cb0401`, install **CPE Box**, set your router password in its options, start it, and open `http://<your-home-assistant>:7777`. See [`homeassistant/`](homeassistant/) for details. (On HA **Container** or **Core** you have a normal Linux host — just use `./start.sh` above.)
 
 `start.sh`/`start.ps1` is the one command for everything, every time: it checks whether the SSH key already works against the router, and either runs the full `setup.sh`/`setup.ps1` (first run) or skips straight to launching the panel (every run after that) — no need to remember which script to use.
 

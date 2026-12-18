@@ -11,7 +11,7 @@
 #
 # CPEBOX_NO_BUILD=1 skips building even with Go installed.
 
-CPEBOX_REPO="${CPEBOX_REPO:-Kreal-exe/CPE-Box-cb0401}"
+CPEBOX_REPO="${CPEBOX_REPO:-kreal-dev/CPE-Box-cb0401}"
 _FETCH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Go 1.21+ is what the code targets (embed, min/max, ...). Older versions

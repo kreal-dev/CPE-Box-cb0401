@@ -4,7 +4,7 @@ Same one command on every OS. No Go, no Python, no `pip`, no dependencies to hun
 
 **macOS / Linux**
 ```bash
-git clone https://github.com/Kreal-exe/CPE-Box-cb0401
+git clone https://github.com/kreal-dev/CPE-Box-cb0401
 cd CPE-Box-cb0401
 ./start.sh
 ```
@@ -22,7 +22,7 @@ The downloads below are plain executables with no extension.
 
 **macOS**
 ```bash
-curl -L -o cpe-box https://github.com/Kreal-exe/CPE-Box-cb0401/releases/download/__TAG__/cpe-box-macos-arm64
+curl -L -o cpe-box https://github.com/kreal-dev/CPE-Box-cb0401/releases/download/__TAG__/cpe-box-macos-arm64
 chmod +x cpe-box
 xattr -d com.apple.quarantine cpe-box 2>/dev/null || true
 ./cpe-box
@@ -30,7 +30,7 @@ xattr -d com.apple.quarantine cpe-box 2>/dev/null || true
 
 **Linux**
 ```bash
-curl -L -o cpe-box https://github.com/Kreal-exe/CPE-Box-cb0401/releases/download/__TAG__/cpe-box-linux-amd64
+curl -L -o cpe-box https://github.com/kreal-dev/CPE-Box-cb0401/releases/download/__TAG__/cpe-box-linux-amd64
 chmod +x cpe-box
 ./cpe-box
 ```

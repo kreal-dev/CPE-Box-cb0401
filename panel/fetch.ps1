@@ -9,7 +9,7 @@
 #
 # $env:CPEBOX_NO_BUILD = '1' skips building even with Go installed.
 
-$CpeBoxRepo = if ($env:CPEBOX_REPO) { $env:CPEBOX_REPO } else { 'Kreal-exe/CPE-Box-cb0401' }
+$CpeBoxRepo = if ($env:CPEBOX_REPO) { $env:CPEBOX_REPO } else { 'kreal-dev/CPE-Box-cb0401' }
 $FetchDir = $PSScriptRoot
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 

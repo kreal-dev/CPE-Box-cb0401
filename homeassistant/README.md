@@ -1,11 +1,11 @@
 # CPE Box — Home Assistant OS add-on
 
-Runs CPE Box as an always-on add-on on **Home Assistant OS / Supervised**, so you don't need a separate laptop or phone awake. (On HA **Container** or **Core** you have a normal Linux host — just use the regular [`./start.sh`](https://github.com/Kreal-exe/CPE-Box-cb0401#getting-started) flow instead.)
+Runs CPE Box as an always-on add-on on **Home Assistant OS / Supervised**, so you don't need a separate laptop or phone awake. (On HA **Container** or **Core** you have a normal Linux host — just use the regular [`./start.sh`](https://github.com/kreal-dev/CPE-Box-cb0401#getting-started) flow instead.)
 
 ## Install
 
 1. In Home Assistant: **Settings → Add-ons → Add-on Store → ⋮ → Repositories**, and add:
-   `https://github.com/Kreal-exe/CPE-Box-cb0401`
+   `https://github.com/kreal-dev/CPE-Box-cb0401`
 2. Install **CPE Box** from the store.
 3. On the **Configuration** tab, set `router_password` (your router's root password) and, if your router isn't at `192.168.31.1`, `router_ip`. Pick `ntfy` (default) or `telegram` for notifications — for Telegram also fill `telegram_bot_token` / `telegram_chat_id`.
 4. **Start** the add-on, then open `http://<your-home-assistant-ip>:7777`.

@@ -142,7 +142,7 @@ A cumulative build: a fresh install or add-on update now carries everything sinc
 
 ## What's new
 
-- **Home Assistant OS add-on.** cpe-box can now run as an always-on Home Assistant add-on — handy when a HA OS box is the only machine on 24/7. In Home Assistant: **Settings → Add-ons → Add-on Store → ⋮ → Repositories**, add `https://github.com/Kreal-exe/CPE-Box-cb0401`, install **CPE Box**, set the router password in the options, start it, and open `http://<home-assistant>:7777`. It runs the normal `setup.sh` flow non-interactively and keeps its state in the add-on's persistent `/data`. (On HA **Container** or **Core** you have a normal Linux host — use `./start.sh` there instead.) Lives in `homeassistant/`.
+- **Home Assistant OS add-on.** cpe-box can now run as an always-on Home Assistant add-on — handy when a HA OS box is the only machine on 24/7. In Home Assistant: **Settings → Add-ons → Add-on Store → ⋮ → Repositories**, add `https://github.com/kreal-dev/CPE-Box-cb0401`, install **CPE Box**, set the router password in the options, start it, and open `http://<home-assistant>:7777`. It runs the normal `setup.sh` flow non-interactively and keeps its state in the add-on's persistent `/data`. (On HA **Container** or **Core** you have a normal Linux host — use `./start.sh` there instead.) Lives in `homeassistant/`.
 
 ## v1.0.5 — run cleanly on Android (Termux)
 
@@ -205,7 +205,7 @@ A cumulative build: a fresh install or add-on update now carries everything sinc
 
 First release under the **CPE Box** name — the full redesign of the panel and setup flow.
 
-> The repository was renamed from `cb0401-tune-control` to **`CPE-Box-cb0401`**. Old clone URLs still redirect; update your `origin` when convenient: `git remote set-url origin git@github.com:Kreal-exe/CPE-Box-cb0401.git`.
+> The repository was renamed from `cb0401-tune-control` to **`CPE-Box-cb0401`**. Old clone URLs still redirect; update your `origin` when convenient: `git remote set-url origin git@github.com:kreal-dev/CPE-Box-cb0401.git`.
 
 ## What's new since v0.3.3
 

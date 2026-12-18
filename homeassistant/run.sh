@@ -34,7 +34,7 @@ if [ -d "$APP/.git" ]; then
   fi
 else
   bashio::log.info "Cloning CPE Box..."
-  git clone --depth 1 https://github.com/Kreal-exe/CPE-Box-cb0401 "$APP"
+  git clone --depth 1 https://github.com/kreal-dev/CPE-Box-cb0401 "$APP"
 fi
 
 # Write router_ip / password / bind from the options (so changing them in the
