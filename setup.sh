@@ -112,11 +112,55 @@ if ssh "${SSH_OPTS[@]}" -i "$KEY_PATH" -o BatchMode=yes "root@$ROUTER_IP" true 2
   say "SSH already works via key — nothing to open."
 else
   say "Opening SSH access on the router"
+  if [ -z "$WEB_PASSWORD" ] && [ -f "$ENV_FILE" ]; then
+    WEB_PASSWORD="$(grep -m1 '^WEB_PASSWORD=' "$ENV_FILE" | cut -d= -f2-)"
+    [ -n "$WEB_PASSWORD" ] && export WEB_PASSWORD
+  fi
   if "$REPO_DIR/bootstrap/open_ssh.sh" "$ROUTER_IP" "$KEY_PATH.pub"; then
     say "SSH opened and this toolkit's key installed."
   else
-    echo "The automatic bootstrap didn't apply (e.g. Telnet is already closed, which is"
-    echo "normal if SSH is already enabled with the factory password some other way)."
+    # open_ssh.sh returned non-zero. If SSH is still closed, the web-UI login
+    # it uses to open SSH failed — almost always because the web admin password
+    # was changed from the factory default (first-run wizard, Mi Home, stock
+    # UI). Retrying open_ssh.sh with the web password you actually use is the
+    # only way in; the SSH-password fallback further down can't help while
+    # port 22 is closed (it would just reject every try). So ask for the web
+    # password here, in-process, instead of forcing a WEB_PASSWORD=... flag.
+    _ssh_port_open() { (exec 3<>"/dev/tcp/$ROUTER_IP/22") 2>/dev/null && { exec 3>&- 3<&-; return 0; }; return 1; }
+    _web_prompted=""
+    if ! _ssh_port_open && [ -z "$WEB_PASSWORD" ] && [ -t 0 ]; then
+      echo
+      echo "Couldn't open SSH automatically — the web-UI password this uses to open it"
+      echo "isn't the factory default, so it was changed. Enter the admin password you"
+      echo "type to log in at http://$ROUTER_IP."
+      echo
+      echo "It is tried against the router ONCE: the router locks out login for a few"
+      echo "minutes after a handful of wrong tries, so retrying in a loop only makes it"
+      echo "worse. If it's rejected, confirm the password in a browser first, then re-run."
+      read -r -s -p "web admin password: " _TYPED_WEB; echo
+      _web_prompted=1
+      if [ -n "$_TYPED_WEB" ]; then
+        WEB_PASSWORD="$_TYPED_WEB" "$REPO_DIR/bootstrap/open_ssh.sh" "$ROUTER_IP" "$KEY_PATH.pub" || true
+      fi
+      unset _TYPED_WEB
+    fi
+
+    if _ssh_port_open; then
+      say "SSH is open on the router."
+    elif [ -n "$_web_prompted" ]; then
+      die "Couldn't open SSH: the router rejected that web password, or it has
+temporarily locked out login after the repeated attempts.
+
+Do this, then re-run ./start.sh (or ./setup.sh):
+  1. Open http://$ROUTER_IP in a browser and sign in, to confirm exactly which
+     admin password works. If it won't let you in right now, that's the lockout
+     - wait a few minutes and try the browser again.
+  2. Re-run and type that exact password when asked for the web admin password.
+
+Router IP: $ROUTER_IP"
+    else
+      echo "The automatic bootstrap didn't apply (e.g. Telnet is already closed, which is"
+      echo "normal if SSH is already enabled with the factory password some other way)."
 
     # --- 3. Fall back to a password-based key install -------------------------
 
@@ -175,6 +219,7 @@ Router IP: $ROUTER_IP"
         ssh "${SSH_OPTS[@]}" "root@$ROUTER_IP" "$INSTALL_CMD" \
           || die "Could not reach the router over SSH with that password either. Check that it's reachable at $ROUTER_IP."
       fi
+    fi
     fi
   fi
 fi
